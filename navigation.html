@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的全世界</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #F0F7FF;
+            color: #333;
+        }
+
+        /* 整体容器：侧边栏 + 主内容区 */
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* --- 左侧侧边栏 --- */
+        .sidebar {
+            width: 280px;
+            background-color: #fff;
+            border-right: 1px solid #eee;
+            padding: 2rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .sidebar-avatar {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+            border: 2px solid #f0f0f0;
+        }
+
+        .sidebar-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .sidebar-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #222;
+        }
+
+        .sidebar-subtitle {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 2rem;
+        }
+
+        .sidebar-menu {
+            width: 100%;
+        }
+
+        .sidebar-menu ul {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            padding: 0.8rem 0;
+            font-size: 0.95rem;
+            color: #555;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .sidebar-menu li a {
+            color: inherit;
+            text-decoration: none;
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        .sidebar-menu li:hover {
+            color: #000;
+            font-weight: 500;
+        }
+
+        /* --- 主内容区 --- */
+        .main-content {
+            flex: 1;
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background-color: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.12);
+        }
+
+        .card a {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        /* 🔥 懒加载优化：固定高度 + 渐显效果 */
+        .card-image {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+            background: #f5f5f5; /* 占位背景 */
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        .card-image[loading] {
+            opacity: 1;
+        }
+
+        .card-title {
+            padding: 0.8rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #333;
+        }
+
+        /* --- 响应式 --- */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+                border-right: none;
+                border-bottom: 1px solid #eee;
+                padding: 1.5rem;
+            }
+            .sidebar-avatar {
+                width: 150px;
+                height: 150px;
+            }
+            .grid-container {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <aside class="sidebar">
+        <div class="sidebar-avatar">
+            <img src="https://github.com/yixing0104/oc-image/raw/main/1720C68CCAB35948765A4532A6696EA0.png" alt="头像">
+        </div>
+        <h2 class="sidebar-title">我们的故事</h2>
+        <p class="sidebar-subtitle">ING...</p>
+        <nav class="sidebar-menu">
+            <ul>
+                <li><a href="#all-works">全部作品</a></li>
+                <li><a href="#latest-update">最新更新</a></li>
+                <li><a href="#category-browse">分类浏览</a></li>
+                <li><a href="#about-us">关于我们</a></li>
+                <li><a href="#contact-us">联系方式</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <div class="grid-container">
+            <!-- 🔥 所有图片都加了 loading="lazy" 懒加载 -->
+            <div class="card">
+                <a href="first.html" target="_blank">
+                    <img class="card-image" src="https://github.com/yixing0104/oc-image/raw/main/76CBE755C5D5D98A39BA44443E3728C7.jpg" alt="作品1" loading="lazy">
+                    <div class="card-title">主线第一篇章</div>
+                </a>
+            </div>
+            <div class="card">
+                <a href="#chapter2" target="_blank">
+                    <img class="card-image" src="https://github.com/yixing0104/oc-image/raw/main/%E5%AF%BC%E8%88%AA-%E4%BA%8C%E9%83%A8%E6%9B%B2.jpg" alt="作品2" loading="lazy">
+                    <div class="card-title">主线第二篇章</div>
+                </a>
+            </div>
+            <div class="card">
+                <a href="#chapter3" target="_blank">
+                    <img class="card-image" src="https://github.com/yixing0104/oc-image/raw/main/%E5%AF%BC%E8%88%AA-%E4%B8%89%E9%83%A8%E6%9B%B2.jpg" alt="作品3" loading="lazy">
+                    <div class="card-title">主线第三篇章</div>
+                </a>
+            </div>
+            <div class="card">
+                <a href="#story1" target="_blank">
+                    <img class="card-image" src="https://github.com/yixing0104/oc-image/raw/main/%E5%AF%BC%E8%88%AA-%E6%97%A5%E5%B8%B8.jpg" alt="作品5" loading="lazy">
+                    <div class="card-title">轮回千万次的我们</div>
+                </a>
+            </div>
+            <div class="card">
+                <a href="#story2" target="_blank">
+                    <img class="card-image" src="https://github.com/yixing0104/oc-image/raw/main/%E5%AF%BC%E8%88%AA-%E6%97%A5%E5%B8%B8.jpg" alt="作品5" loading="lazy">
+                    <div class="card-title">见习小法官</div>
+                </a>
+            </div>
+            <div class="card">
+                <a href="#story3" target="_blank">
+                    <img class="card-image" src="https://github.com/yixing0104/oc-image/raw/main/%E5%AF%BC%E8%88%AA-%E6%97%A5%E5%B8%B8.jpg" alt="作品5" loading="lazy">
+                    <div class="card-title">魔女的日记本</div>
+                </a>
+            </div>
+            <div class="card">
+                <a href="#story4" target="_blank">
+                    <img class="card-image" src="https://github.com/yixing0104/oc-image/raw/main/%E5%AF%BC%E8%88%AA-%E6%97%A5%E5%B8%B8.jpg" alt="作品5" loading="lazy">
+                    <div class="card-title">感官追猎</div>
+                </a>
+            </div>
+        </div>
+    </main>
+</div>
+
+<!-- 🔥 兼容旧浏览器的懒加载 JS（可选但更稳） -->
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        let images = document.querySelectorAll("img[loading='lazy']");
+        if ('IntersectionObserver' in window) {
+            let observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        let img = entry.target;
+                        img.style.opacity = 1;
+                        observer.unobserve(img);
+                    }
+                });
+            });
+            images.forEach(img => observer.observe(img));
+        } else {
+            images.forEach(img => img.style.opacity = 1);
+        }
+    });
+</script>
+</body>
+</html>
